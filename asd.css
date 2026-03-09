@@ -1,0 +1,188 @@
+:root{ /* المتغيرات الأساسية للموقع */
+--main:#1fa7a6; /* اللون الرئيسي */
+--bg:#f4f6f9; /* خلفية الصفحات */
+--radius:10px; /* الزوايا الدائرية */
+}
+
+body{ /* إعدادات الصفحة العامة */
+margin:0;
+font-family:"Cairo",sans-serif; /* الخط المستخدم */
+direction:rtl; /* اتجاه اللغة العربية */
+background:var(--bg);
+color:#333;
+}
+
+/* رأس الصفحة */
+header{
+background:#fff;
+padding:20px 40px;
+display:flex;
+justify-content:space-between; /* توزيع العناصر */
+align-items:center; /* محاذاة عمودية */
+box-shadow:0 4px 10px rgba(0,0,0,0.05); /* ظل خفيف */
+}
+
+.logo{font-weight:bold;color:var(--main);} /* تنسيق شعار الموقع */
+
+/* قائمة التنقل */
+nav{
+background:var(--main);
+padding:15px 40px;
+text-align:center;
+box-shadow:0 2px 10px rgba(0,0,0,0.1);
+}
+
+nav a{ /* روابط القائمة */
+margin:0 15px;
+text-decoration:none;
+color:white;
+font-weight:bold;
+padding:10px 20px;
+border-radius:var(--radius);
+background:rgba(255,255,255,0.2); /* خلفية شفافة قليلاً */
+transition:0.3s; /* حركة ناعمة */
+display:inline-block;
+}
+
+nav a:hover{ /* تأثير عند مرور الماوس */
+background:white;
+color:var(--main);
+transform:translateY(-2px); /* رفع الرابط قليلاً */
+box-shadow:0 5px 15px rgba(0,0,0,0.2);
+}
+
+/* قسم الصور الرئيسي */
+.hero{
+min-height:400px;
+background:var(--main);
+display:flex;
+align-items:center;
+justify-content:center;
+text-align:center;
+}
+
+.hero-content{padding:40px 20px;width:100%;} /* حاوية الصور */
+
+.hero-content img{ /* تنسيق الصور */
+width:100%;
+max-width:1200px;
+height:500px;
+object-fit:cover; /* منع تشويه الصورة */
+border-radius:var(--radius);
+margin:10px;
+box-shadow:0 5px 20px rgba(0,0,0,0.2);
+}
+
+/* الأقسام العامة */
+.section{padding:60px 40px;}
+
+/* شبكة عرض العناصر */
+.grid{
+display:grid;
+grid-template-columns:repeat(auto-fit,minmax(250px,1fr));
+gap:25px;
+}
+
+/* البطاقات */
+.card{
+background:#fff;
+padding:30px;
+border-radius:var(--radius);
+box-shadow:0 5px 20px rgba(0,0,0,0.05);
+text-align:center;
+transition:0.3s;
+}
+
+.card:hover{transform:translateY(-6px);box-shadow:0 10px 30px rgba(0,0,0,0.1);} /* تأثير التحويم */
+
+/* الجدول */
+table{
+width:100%;
+border-collapse:collapse;
+background:#fff;
+border-radius:var(--radius);
+overflow:hidden;
+box-shadow:0 5px 20px rgba(0,0,0,0.05);
+}
+
+th{background:var(--main);color:#fff;padding:15px;} /* رأس الجدول */
+
+td{
+padding:15px;
+text-align:center;
+border-bottom:1px solid #eee;
+}
+
+tr:last-child td{border-bottom:none;} /* إزالة الخط من آخر صف */
+
+/* نموذج الاتصال */
+form{
+background:#fff;
+padding:30px;
+border-radius:var(--radius);
+box-shadow:0 5px 20px rgba(0,0,0,0.05);
+max-width:600px;
+margin:0 auto; /* توسيط النموذج */
+}
+
+input,textarea{ /* حقول الإدخال */
+width:100%;
+padding:12px;
+margin-bottom:15px;
+border:1px solid #ccc;
+border-radius:8px;
+font-family:"Cairo",sans-serif;
+}
+
+input:focus,textarea:focus{ /* تأثير عند الكتابة */
+outline:none;
+border-color:var(--main);
+box-shadow:0 0 0 3px rgba(31,167,166,0.2);
+}
+
+/* زر الإرسال */
+button{
+background:var(--main);
+color:#fff;
+padding:12px 20px;
+border:none;
+border-radius:8px;
+cursor:pointer;
+font-size:16px;
+font-weight:bold;
+transition:0.3s;
+}
+
+button:hover{
+background:#178f8e;
+transform:translateY(-2px);
+box-shadow:0 5px 15px rgba(0,0,0,0.2);
+}
+
+/* تذييل الصفحة */
+footer{
+background:#111;
+color:#fff;
+text-align:center;
+padding:20px;
+margin-top:40px;
+}
+
+/* التصميم المتجاوب للشاشات الصغيرة */
+@media(max-width:768px){
+
+header{flex-direction:column;gap:15px;} /* ترتيب عمودي */
+
+nav{padding:10px;}
+
+nav a{margin:5px;padding:8px 15px;font-size:14px;} /* تصغير الروابط */
+
+.hero-content img{height:300px;} /* تقليل حجم الصورة */
+
+.section{padding:30px 20px;}
+
+table{font-size:14px;}
+
+th,td{padding:10px;}
+
+}
